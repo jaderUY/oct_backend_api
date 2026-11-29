@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: oct-backend-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MONGO_DATABASE
+        value: saas_manager
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
