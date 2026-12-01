@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from backend.database import NOMBRE_BASE_DATOS, create_mongo_client
 from backend.routes import enrutador
@@ -29,6 +30,13 @@ def create_app() -> FastAPI:
         version="1.0.0",
         description="API para gestionar perfiles, autenticación, dispositivos y recetas.",
         lifespan=lifespan,
+    )
+    aplicacion.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
     aplicacion.include_router(enrutador)
     return aplicacion
